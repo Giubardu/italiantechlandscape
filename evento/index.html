@@ -682,6 +682,18 @@
     .ev-when dd { margin: 0; font: 800 clamp(1.35rem, 2.6vw, 2.2rem)/1.05 var(--font); letter-spacing: -.03em; }
     .ev-when dd small { display: block; margin-top: 6px; font: 400 .9rem/1.3 var(--font); letter-spacing: 0; color: var(--on-ink-muted); }
 
+    /* Partners: main partner fixed on the left, category and supportive partners in a marquee with their tier under each logo */
+    .ev-partners { padding: clamp(32px, 4vw, 52px) 0; }
+    .ev-partners-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px clamp(32px, 5vw, 64px); }
+    .ev-main-partner { display: grid; gap: 14px; justify-items: start; padding-right: clamp(32px, 5vw, 64px); border-right: 1px solid var(--line-paper); }
+    .ev-main-partner img { height: clamp(52px, 5vw, 68px); width: auto; }
+    .ev-partners .marquee { padding: 6px 0; border: 0; }
+    .ev-partners .marquee li { height: auto; display: grid; justify-items: center; gap: 10px; }
+    .ev-partners .marquee li > span:first-child { display: grid; place-items: center; height: 44px; }
+    .ev-partners .marquee img { opacity: .9; }
+    .ev-tier { font: 600 .66rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--on-paper-muted); white-space: nowrap; }
+    .ev-tier--cat { color: var(--blue); }
+
     /* Report 2027 highlights */
     .ev-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
     .ev-stat { position: relative; padding: clamp(26px, 3.4vw, 40px) clamp(14px, 2vw, 28px) 8px; border-left: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
@@ -803,6 +815,8 @@
       .ev-prog { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
+      .ev-partners-inner { grid-template-columns: minmax(0, 1fr); }
+      .ev-main-partner { justify-items: center; padding: 0 0 22px; border-right: 0; border-bottom: 1px solid var(--line-paper); }
       .ev-hero { padding-top: 120px; }
       .ev-hero::before { background: linear-gradient(180deg, rgba(4, 22, 52, .7) 0%, rgba(4, 22, 52, .55) 40%, rgba(4, 22, 52, .9) 75%, var(--ink) 100%); }
       .ev-when { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -883,12 +897,37 @@
   </div>
 </section>
 
+<!-- ============ PARTNER: main partner + category and supportive partners (marquee, duplicated by site.js) ============ -->
+<!-- Innovation4value (Partner di categoria) still missing: add it to the list as soon as the logo arrives -->
+<section class="strip paper ev-partners" aria-labelledby="partners-title">
+  <h2 class="sr-only" id="partners-title">Partner di Italian Tech Landscape 2027</h2>
+  <div class="wrap ev-partners-inner">
+    <div class="ev-main-partner">
+      <p class="eyebrow">Main partner</p>
+      <img src="/assets/logos/blue/altermaind.webp" alt="altermAInd" width="146" height="76">
+    </div>
+    <div class="marquee reverse" style="--dur:40s" role="region" aria-label="Partner di categoria e supportive partner">
+      <div class="marquee-track">
+        <ul>
+          <li><span><img src="/assets/logos/blue/xcross.webp" alt="X-Cross" loading="lazy" width="318" height="100" style="--h:32px"></span><span class="ev-tier ev-tier--cat">Partner di categoria</span></li>
+          <li><span><img src="/assets/logos/blue/helinext.webp" alt="Helinext" loading="lazy" width="447" height="100" style="--h:24px"></span><span class="ev-tier ev-tier--cat">Partner di categoria</span></li>
+          <li><span><img src="/assets/logos/blue/ellycode.webp" alt="Ellycode" loading="lazy" width="293" height="100" style="--h:36px"></span><span class="ev-tier ev-tier--cat">Partner di categoria</span></li>
+          <li><span><img src="/assets/logos/blue/assosoftware.webp" alt="Assosoftware" loading="lazy" width="243" height="50" style="--h:25px"></span><span class="ev-tier">Supportive partner</span></li>
+          <li><span><img src="/assets/logos/blue/contents.webp" alt="Contents" loading="lazy" width="687" height="100" style="--h:19px"></span><span class="ev-tier">Supportive partner</span></li>
+          <li><span><img src="/assets/logos/blue/code-architects.svg" alt="Code Architects" loading="lazy" width="1004" height="236" style="--h:36px"></span><span class="ev-tier">Supportive partner</span></li>
+          <li><span><img src="/assets/logos/blue/openapi.webp" alt="Openapi" loading="lazy" width="241" height="50" style="--h:25px"></span><span class="ev-tier">Supportive partner</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 2. NUMERI: Report 2027 highlights ============ -->
 <section class="section deep" id="numeri" aria-labelledby="numeri-title" style="padding-top:clamp(64px,8vw,110px)">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow rv">Report 2027 · Highlights</p>
-      <h2 class="h2 tr" id="numeri-title"><span>La mappa più grande di sempre.</span></h2>
+      <h2 class="h2 tr" id="numeri-title"><span>Il report più grande di sempre.</span></h2>
     </div>
     <ul class="ev-stats">
       <li class="ev-stat rv"><p class="ev-stat-n num" data-count="8000">8.000</p><p class="ev-stat-l"><strong>aziende</strong>mappate</p></li>
