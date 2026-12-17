@@ -428,8 +428,12 @@
   }));
 
   /* ================= Cookie consent + Meta pixel + Google Tag Manager (GA4) =================
-     Nothing from Meta or Google loads until the visitor presses Accept. The choice is kept in localStorage;
-     "Cookie settings" in the footer reopens the banner. Rejecting after accepting takes effect on the next page load.
+     Nothing from Meta or Google loads until the visitor gives consent. Two purposes, both off by default:
+     "analytics" loads GTM (GA4), "marketing" loads the Meta pixel. "Accept all" turns both on, "Reject" both off,
+     "Save choices" keeps the switches as set. The choice is kept in localStorage "itl-consent" as granted (both),
+     denied (none), analytics or marketing (that one only); grazie.js reads the same key.
+     Scrolling or closing is never taken as consent (Garante cookie guidelines 2021, EDPB 05/2020).
+     "Cookie settings" in the footer reopens the banner. Withdrawing a consent takes effect on the next page load.
      GTM container GTM-T2FZ58KN (client's own GTM account) fires the GA4 tag G-PZ1FQVSL17. Consent Mode is set before
      the container loads: analytics granted (the visitor accepted), all ad signals denied. */
   const PIXEL_ID = "1657438149087365";
@@ -445,7 +449,6 @@
     s.id = "gtm-js"; s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
     document.head.append(s);
   }
-  function loadTracking() { loadPixel(); loadGTM(); }
   function loadPixel() {
     if (window.fbq) return;
     const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -491,16 +494,35 @@
     if (pct > maxDepth) { maxDepth = pct; flushTracking(); }
   };
   addEventListener("scroll", () => { if (!depthTick) { depthTick = true; requestAnimationFrame(readDepth); } }, { passive: true });
+  const CONSENT = { granted: ["analytics", "marketing"], denied: [], analytics: ["analytics"], marketing: ["marketing"] };
+  const consentOf = (choice) => (Object.prototype.hasOwnProperty.call(CONSENT, choice) ? CONSENT[choice] : null);
+  function applyConsent(choice) {
+    const cats = consentOf(choice) || [];
+    if (cats.includes("analytics")) loadGTM();
+    if (cats.includes("marketing")) loadPixel();
+  }
   if (banner) {
-    const choice = store("itl-consent");
-    if (choice === "granted") loadTracking();
-    else if (choice !== "denied") banner.hidden = false;
+    const boxes = $$("input[data-cat]", banner);
+    const syncBoxes = (choice) => boxes.forEach((x) => (x.checked = (consentOf(choice) || []).includes(x.dataset.cat)));
+    const saved = store("itl-consent");
+    if (consentOf(saved)) applyConsent(saved);
+    else banner.hidden = false;
     $$("[data-consent]", banner).forEach((b) => b.addEventListener("click", () => {
-      store("itl-consent", b.dataset.consent);
+      let choice = b.dataset.consent;
+      if (choice === "save") {
+        const on = boxes.filter((x) => x.checked).map((x) => x.dataset.cat);
+        choice = on.length === 2 ? "granted" : on[0] || "denied";
+      }
+      store("itl-consent", choice);
+      syncBoxes(choice);
       banner.hidden = true;
-      if (b.dataset.consent === "granted") loadTracking();
+      applyConsent(choice);
     }));
-    $$("[data-cookie-settings]").forEach((b) => b.addEventListener("click", () => { banner.hidden = false; $("[data-consent]", banner).focus(); }));
+    $$("[data-cookie-settings]").forEach((b) => b.addEventListener("click", () => {
+      syncBoxes(store("itl-consent"));
+      banner.hidden = false;
+      boxes[0].focus();
+    }));
   }
 
   /* ================= Forms → /api/leads ================= */

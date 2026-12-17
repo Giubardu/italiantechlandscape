@@ -586,14 +586,24 @@
   </div>
 </footer>
 
-<!-- Cookie consent: the Meta pixel and Google Tag Manager (GA4) load only after Accept (site.js) -->
+<!-- Cookie consent: GTM (GA4) loads only with "Statistiche" on, the Meta pixel only with "Marketing" on (site.js) -->
 <section class="cookie" id="cookie" aria-labelledby="cookie-title" hidden>
-  <p><strong id="cookie-title">Cookie</strong></p>
-  <p>Con il tuo consenso usiamo Google Analytics per capire come viene usato il sito e il pixel di Meta per misurare le nostre campagne su Facebook e Instagram. Se li rifiuti, il sito funziona esattamente allo stesso modo.</p>
-  <p><a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Leggi l'informativa privacy ↗</a></p>
-  <div class="cookie-actions">
-    <button type="button" class="btn btn-ghost" data-consent="denied"><span>Rifiuta</span></button>
-    <button type="button" class="btn btn-ghost" data-consent="granted"><span>Accetta</span></button>
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <p><strong id="cookie-title">Cookie</strong></p>
+      <p>Con il tuo consenso usiamo Google Analytics per capire come viene usato il sito e il pixel di Meta per misurare le nostre campagne su Facebook e Instagram. Scegli qui sotto o accetta tutti: se li rifiuti, il sito funziona esattamente allo stesso modo.</p>
+      <p><a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Leggi l'informativa privacy ↗</a></p>
+    </div>
+    <fieldset class="cookie-prefs">
+      <legend class="sr-only">Cookie che consenti</legend>
+      <label class="switch"><input type="checkbox" data-cat="analytics"><span class="track" aria-hidden="true"></span><span>Statistiche<small>Google Analytics</small></span></label>
+      <label class="switch"><input type="checkbox" data-cat="marketing"><span class="track" aria-hidden="true"></span><span>Marketing<small>Pixel di Meta (Facebook, Instagram)</small></span></label>
+    </fieldset>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-save" data-consent="save">Salva scelte</button>
+      <button type="button" class="btn btn-ghost" data-consent="denied"><span>Rifiuta</span></button>
+      <button type="button" class="btn btn-accent" data-consent="granted"><span>Accetta tutti</span></button>
+    </div>
   </div>
 </section>
 

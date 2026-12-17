@@ -33,11 +33,30 @@
     .btn:hover { background: var(--white); }
     .btn-ghost { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .4); }
     .btn-ghost:hover { background: rgba(255, 255, 255, .08); }
-    .cookie { position: fixed; left: var(--gutter); right: var(--gutter); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; max-width: 440px; display: grid; gap: 14px; padding: 20px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); font-size: .88rem; line-height: 1.55; }
-    .cookie p { color: var(--on-ink-muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .btn-accent { background: var(--accent); color: var(--ink); }
+    .cookie { position: fixed; inset: auto 0 0; z-index: 70; padding: 18px var(--gutter) calc(18px + env(safe-area-inset-bottom)); background: var(--ink-2); border-top: 1px solid var(--line); box-shadow: 0 -18px 50px rgba(0, 0, 0, .35); font-size: .88rem; line-height: 1.55; }
+    .cookie[hidden] { display: none; }
+    .cookie-inner { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px 40px; align-items: center; }
+    .cookie-text { display: grid; gap: 4px; }
+    .cookie p { margin: 0; color: var(--on-ink-muted); }
+    .cookie p strong { color: var(--white); }
     .cookie a { color: var(--accent); }
-    .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cookie .btn { min-height: 46px; padding: .6rem 1rem; font-size: .88rem; }
+    .cookie-prefs { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; border: 0; min-width: 0; }
+    .switch { position: relative; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; line-height: 1.25; }
+    .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .switch .track { flex: none; position: relative; width: 42px; height: 24px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); transition: background .3s, border-color .3s; }
+    .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); transition: transform .3s, background .3s; }
+    .switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
+    .switch input:checked + .track::after { transform: translateX(18px); background: var(--ink); }
+    .switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .switch small { display: block; font-weight: 400; font-size: .78rem; color: var(--on-ink-muted); }
+    .cookie-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    .cookie .btn { min-height: 46px; padding: .6rem 1.4rem; font-size: .88rem; }
+    .cookie-save { padding: .5rem .25rem; background: none; border: 0; color: var(--on-ink-muted); font: 500 .84rem/1.2 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .cookie-save:hover { color: var(--white); }
+    @media (max-width: 719px) { .cookie-actions .btn { flex: 1 1 0; } .cookie-save { order: 3; width: 100%; } }
+    @media (min-width: 960px) { .cookie-inner { grid-template-columns: minmax(0, 1fr) auto; } .cookie-actions { grid-column: 2; grid-row: 1 / span 2; } }
   </style>
 </head>
 <body>
@@ -55,12 +74,22 @@
 </main>
 
 <section class="cookie" id="cookie" aria-labelledby="cookie-title" hidden>
-  <p><strong id="cookie-title">Cookie</strong></p>
-  <p>Con il tuo consenso usiamo il pixel di Meta per misurare le nostre campagne su Facebook e Instagram. Se lo rifiuti, il sito funziona esattamente allo stesso modo.</p>
-  <p><a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Leggi l'informativa privacy ↗</a></p>
-  <div class="cookie-actions">
-    <button type="button" class="btn btn-ghost" data-consent="denied">Rifiuta</button>
-    <button type="button" class="btn btn-ghost" data-consent="granted">Accetta</button>
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <p><strong id="cookie-title">Cookie</strong></p>
+      <p>Con il tuo consenso usiamo Google Analytics per capire come viene usato il sito e il pixel di Meta per misurare le nostre campagne su Facebook e Instagram. Scegli qui sotto o accetta tutti: se li rifiuti, il sito funziona esattamente allo stesso modo.</p>
+      <p><a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Leggi l'informativa privacy ↗</a></p>
+    </div>
+    <fieldset class="cookie-prefs">
+      <legend class="sr-only">Cookie che consenti</legend>
+      <label class="switch"><input type="checkbox" data-cat="analytics"><span class="track" aria-hidden="true"></span><span>Statistiche<small>Google Analytics</small></span></label>
+      <label class="switch"><input type="checkbox" data-cat="marketing"><span class="track" aria-hidden="true"></span><span>Marketing<small>Pixel di Meta (Facebook, Instagram)</small></span></label>
+    </fieldset>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-save" data-consent="save">Salva scelte</button>
+      <button type="button" class="btn btn-ghost" data-consent="denied">Rifiuta</button>
+      <button type="button" class="btn btn-accent" data-consent="granted">Accetta tutti</button>
+    </div>
   </div>
 </section>
 <script src="/grazie.js"></script>

@@ -26,13 +26,21 @@
     store("itl-purchase", sid);
   }
 
+  // Same choices as site.js: granted (both), denied, analytics, marketing. Only "marketing" matters on this page.
+  const VALID = ["granted", "denied", "analytics", "marketing"];
+  const hasMarketing = (c) => c === "granted" || c === "marketing";
   const banner = document.getElementById("cookie");
   const choice = store("itl-consent");
-  if (choice === "granted") purchase();
-  else if (choice !== "denied" && banner) banner.hidden = false;
+  if (hasMarketing(choice)) purchase();
+  else if (!VALID.includes(choice) && banner) banner.hidden = false;
   if (banner) banner.querySelectorAll("[data-consent]").forEach((b) => b.addEventListener("click", () => {
-    store("itl-consent", b.dataset.consent);
+    let c = b.dataset.consent;
+    if (c === "save") {
+      const on = [...banner.querySelectorAll("input[data-cat]:checked")].map((x) => x.dataset.cat);
+      c = on.length === 2 ? "granted" : on[0] || "denied";
+    }
+    store("itl-consent", c);
     banner.hidden = true;
-    if (b.dataset.consent === "granted") purchase();
+    if (hasMarketing(c)) purchase();
   }));
 })();
