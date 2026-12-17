@@ -93,6 +93,11 @@
     if (e.isIntersecting) { $$(":scope > .wipe", e.target).forEach((w) => w.classList.add("in")); wipeIO.unobserve(e.target); }
   }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
   new Set($$(".wipe").map((w) => w.parentElement)).forEach((p) => wipeIO.observe(p));
+  // /evento/ photo grid: the cards start clipped too, so the grid is watched and reveals its cards
+  const kidsIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { Array.from(e.target.children).forEach((c) => c.classList.add("in")); kidsIO.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+  $$("[data-reveal-kids]").forEach((p) => kidsIO.observe(p));
 
   /* ================= Speakers: reveal as a diagonal wave across whatever grid is showing ================= */
   (function speakers(list) {
