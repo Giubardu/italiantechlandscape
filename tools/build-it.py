@@ -83,3 +83,6 @@ print(f"it/index.html written: {n_text} texts translated")
 # 5. The /ita/ test landing is built from the page just written
 import runpy
 runpy.run_path(str(ROOT / "tools" / "build-ita.py"), run_name="__main__")
+
+# 6. The /evento/ landing shares the v4 stylesheet
+runpy.run_path(str(ROOT / "tools" / "build-evento.py"), run_name="__main__")

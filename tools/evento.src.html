@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="it" data-page="evento">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Italian Tech Landscape 2027 · Presentazione della 4ª edizione, 24 febbraio, Milano</title>
+  <meta name="description" content="24 febbraio 2027, Monterosa 91, Milano: la presentazione dell'Italian Tech Landscape 2027 con anteprima del report, speech, talk, tavole rotonde, podcast live e networking. Pass a €99 fino al 26 dicembre.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#041634">
+  <link rel="canonical" href="https://italiantechlandscape.com/evento/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Italian Tech Landscape">
+  <meta property="og:url" content="https://italiantechlandscape.com/evento/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Italian Tech Landscape 2027 · 24 febbraio, Monterosa 91, Milano">
+  <meta property="og:description" content="La presentazione della 4ª edizione: anteprima del Report 2027, speech, talk, tavole rotonde, podcast live e networking. Pass a €99 fino al 26 dicembre.">
+  <meta property="og:image" content="https://italiantechlandscape.com/assets/og/og-it.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Copertina del report Italian Tech Landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://italiantechlandscape.com/#org","name":"La Tech Made in Italy","url":"https://www.latechmadeinitaly.com/","logo":"https://italiantechlandscape.com/assets/icons/icon-512.png"},{"@type":"Event","@id":"https://italiantechlandscape.com/evento/#event","name":"Italian Tech Landscape 2027: presentazione della 4ª edizione","description":"Presentazione dell'Italian Tech Landscape 2027 con anteprima del report, speech, talk, interviste, tavole rotonde, podcast live, lunch networking e aperitivo finale di networking.","inLanguage":"it","startDate":"2027-02-24","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Monterosa 91","address":{"@type":"PostalAddress","streetAddress":"Via Monte Rosa 91","addressLocality":"Milano","postalCode":"20149","addressRegion":"MI","addressCountry":"IT"}},"image":["https://italiantechlandscape.com/assets/og/og-it.jpg"],"organizer":{"@id":"https://italiantechlandscape.com/#org"},"offers":[{"@type":"Offer","name":"Pass (fino al 26 dicembre 2026)","price":"99","priceCurrency":"EUR","validThrough":"2026-12-26T23:59:59+01:00","availability":"https://schema.org/InStock","url":"https://checkout.isweek.it/b/5kQaEWgvt7GN5LDa3IcV21F"},{"@type":"Offer","name":"Pass (dal 27 dicembre 2026)","price":"109","priceCurrency":"EUR","validFrom":"2026-12-27T00:00:00+01:00","availability":"https://schema.org/InStock","url":"https://checkout.isweek.it/b/5kQaEWgvt7GN5LDa3IcV21F"}],"maximumAttendeeCapacity":400}]}</script>
+  <link rel="preload" href="/assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/img/evento/hero.webp" as="image" fetchpriority="high">
+  <style>
+/* @V4-STYLE */
+
+    /* ================= /evento only ================= */
+    .js .reveal-skip { opacity: 1; }
+
+    /* Hero: full-bleed photo of the 2026 auditorium, network lines on top, date and place as the headline facts */
+    .ev-hero { min-height: 100svh; align-content: end; padding: 150px 0 clamp(48px, 7vw, 88px); }
+    .ev-hero::after { display: none; }
+    .ev-hero-photo { position: absolute; inset: 0; z-index: -3; margin: 0; }
+    .ev-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; transform: scale(1.08); }
+    .js .ev-hero-photo img { animation: evZoom 9s var(--ease-out) forwards; }
+    @keyframes evZoom { to { transform: scale(1); } }
+    .ev-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+        linear-gradient(90deg, rgba(4, 22, 52, .92) 0%, rgba(4, 22, 52, .62) 45%, rgba(4, 22, 52, .2) 100%),
+        linear-gradient(180deg, rgba(4, 22, 52, .55) 0%, rgba(4, 22, 52, 0) 30%, rgba(4, 22, 52, .25) 60%, var(--ink) 100%); }
+    .ev-hero .hero-bg { opacity: .5; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 85%); mask-image: linear-gradient(to bottom, #000 40%, transparent 85%); }
+    .ev-hero-copy { display: grid; gap: 28px; max-width: 980px; }
+    .ev-hero .display { font-size: clamp(2.3rem, 5.6vw, 5.2rem); }
+    .ev-kicker { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+    .ev-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .45); background: rgba(4, 22, 52, .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font: 600 clamp(.82rem, 1.1vw, .95rem)/1.2 var(--font); letter-spacing: .01em; }
+    .ev-pill--on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+    .ev-hero .lede { color: #DCE3EE; }
+    .ev-hero .hero-actions { flex-direction: row; align-items: center; gap: 14px 22px; }
+    .ev-hero .cta-micro { color: #DCE3EE; }
+    .ev-hero .cta-micro strong { color: var(--white); font-weight: 600; }
+    .ev-when { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 20px clamp(28px, 5vw, 72px); margin: clamp(36px, 5vw, 64px) 0 0; padding-top: 26px; border-top: 1px solid rgba(199, 207, 220, .32); }
+    .ev-when dt { font: 600 .74rem/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .ev-when dd { margin: 0; font: 800 clamp(1.35rem, 2.6vw, 2.2rem)/1.05 var(--font); letter-spacing: -.03em; }
+    .ev-when dd small { display: block; margin-top: 6px; font: 400 .9rem/1.3 var(--font); letter-spacing: 0; color: var(--on-ink-muted); }
+
+    /* Report 2027 highlights */
+    .ev-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+    .ev-stat { position: relative; padding: clamp(26px, 3.4vw, 40px) clamp(14px, 2vw, 28px) 8px; border-left: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
+    .ev-stat:first-child { border-left: 0; padding-left: 0; }
+    .ev-stat::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-io); transition-delay: calc(var(--d, 0) * 1s + .1s); }
+    .ev-stat.in::before { transform: scaleX(1); }
+    .ev-stat-n { margin: 0; font: 800 clamp(2.8rem, 6vw, 5.4rem)/.9 var(--font); letter-spacing: -.06em; white-space: nowrap; }
+    .ev-stat-l { margin: 0; font-size: clamp(.95rem, 1.3vw, 1.08rem); color: var(--on-ink-muted); line-height: 1.35; }
+    .ev-stat-l strong { display: block; color: var(--white); font-weight: 600; }
+    .ev-stats-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; margin-top: clamp(40px, 5vw, 64px); }
+
+    /* What you will find in Milan: photo bento */
+    .ev-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(210px, 21vw, 290px); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .ev-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(18px, 2vw, 26px); color: var(--white); background: var(--ink-2); box-shadow: 0 30px 50px -36px rgba(4, 22, 52, .7); }
+    .ev-card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+    .ev-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(4, 22, 52, .94) 0%, rgba(4, 22, 52, .5) 45%, rgba(4, 22, 52, .1) 75%, rgba(4, 22, 52, .5) 100%); transition: opacity .6s var(--ease-out); }
+    .ev-card h3 { margin: 0; font: 800 clamp(1.25rem, 1.8vw, 1.6rem)/1.1 var(--font); letter-spacing: -.02em; }
+    .ev-card p { margin: 8px 0 0; font-size: .9rem; line-height: 1.45; color: #D3DAE6; max-width: 42ch; }
+    .ev-card .n { position: absolute; top: clamp(16px, 2vw, 22px); left: clamp(18px, 2vw, 26px); font: 600 .74rem/1 var(--font); letter-spacing: .14em; color: var(--accent); }
+    @media (hover: hover) { .ev-card:hover > img { transform: scale(1.06); } }
+    .ev-card--xl { grid-column: span 2; grid-row: span 2; }
+    .ev-card--xl h3 { font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -.035em; }
+    .ev-card--xl p { font-size: clamp(.95rem, 1.2vw, 1.05rem); }
+    .ev-card--wide { grid-column: span 2; }
+    .ev-value { position: absolute; top: clamp(14px, 2vw, 20px); right: clamp(14px, 2vw, 20px); padding: 8px 13px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 .74rem/1 var(--font); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5); }
+    .ev-card--accent { background: linear-gradient(160deg, #5FE0DE 0%, var(--accent) 55%, #2FBFC9 100%); color: var(--ink); }
+    .ev-card--accent::after { display: none; }
+    .ev-card--accent p { color: var(--ink); }
+    .ev-card--accent .n { color: var(--ink); }
+    .ev-card--accent svg { position: absolute; right: -14px; top: 50%; width: 58%; height: auto; transform: translateY(-58%); color: rgba(4, 22, 52, .14); z-index: -1; }
+    /* cards wipe up in a stagger */
+    .js .ev-card { clip-path: inset(100% 0 0 0 round 18px); transition: clip-path 1.1s var(--ease-io); transition-delay: calc(var(--d, 0) * 1s); }
+    .js .ev-card > img { transform: scale(1.15); }
+    .ev-card.in { clip-path: inset(0 0 0 0 round 18px); }
+    .ev-card.in > img { transform: none; }
+    @media (hover: hover) { .ev-card.in:hover > img { transform: scale(1.06); } }
+
+    /* Pass */
+    .ev-pass { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .ev-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ev-steps li { position: relative; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 6px; }
+    .ev-steps .when { font: 600 .74rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--on-ink-muted); }
+    .ev-steps .amt { font: 800 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font); letter-spacing: -.05em; }
+    .ev-steps .now { border-color: rgba(62, 209, 209, .7); background: linear-gradient(160deg, rgba(62, 209, 209, .16), rgba(62, 209, 209, 0) 70%); }
+    .ev-steps .now .when { color: var(--accent); }
+    .ev-steps .past { opacity: .6; }
+    .ev-steps .past .amt { text-decoration: line-through; text-decoration-thickness: 3px; }
+    .ev-steps .tag { position: absolute; top: -11px; right: 16px; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 .64rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; }
+    .ev-left { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--on-ink-muted); }
+    .ev-left strong { font: 800 1.6rem/1 var(--font); color: var(--accent); letter-spacing: -.03em; }
+    .ev-next { margin: -8px 0 0; font-size: .9rem; color: var(--on-ink-muted); }
+    .ev-next strong { color: var(--white); font-weight: 600; }
+
+    /* Speakers sit on paper, as on the main page */
+
+    /* Programme: the shape of the day; times follow */
+    .ev-agenda { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); counter-reset: ag; }
+    .ev-agenda li { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 18px 32px; align-items: baseline; padding: clamp(22px, 2.8vw, 32px) 0; border-bottom: 1px solid var(--line); position: relative; }
+    .ev-agenda li::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease-io); }
+    .ev-agenda li.in::before { transform: scaleX(1); }
+    .ev-agenda .k { font: 800 1.9rem/1 var(--font); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px var(--accent); }
+    .ev-agenda h3 { margin: 0; font: 800 clamp(1.25rem, 2.2vw, 1.8rem)/1.15 var(--font); letter-spacing: -.025em; }
+    .ev-agenda p { margin: 0; color: var(--on-ink-muted); }
+    .ev-agenda .t { font: 600 .72rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--on-ink-muted); border: 1px dashed rgba(199, 207, 220, .4); border-radius: 999px; padding: 7px 11px; white-space: nowrap; }
+    .ev-agenda-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; }
+
+    /* Topics */
+    .ev-topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .ev-topic { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(150px, 15vw, 210px); padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ev-topic::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(150deg, var(--accent), #2CB4C4 60%, var(--blue)); transform: translateY(101%); transition: transform .6s var(--ease-out); }
+    .ev-topic .n { font: 600 .74rem/1 var(--font); letter-spacing: .14em; color: var(--accent); transition: color .4s var(--ease-out); }
+    .ev-topic h3 { margin: 0; font: 800 clamp(1.45rem, 2.6vw, 2.3rem)/1.02 var(--font); letter-spacing: -.035em; transition: color .4s var(--ease-out); text-wrap: balance; }
+    .ev-topic .arrow-d { position: absolute; top: clamp(18px, 2.4vw, 28px); right: clamp(18px, 2.4vw, 28px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(62, 209, 209, .15); transition: background-color .4s, box-shadow .4s; }
+    @media (hover: hover) {
+      .ev-topic:hover::before { transform: none; }
+      .ev-topic:hover .n, .ev-topic:hover h3 { color: var(--ink); }
+      .ev-topic:hover .arrow-d { background: var(--ink); box-shadow: 0 0 0 6px rgba(4, 22, 52, .15); }
+    }
+    .ev-band { position: relative; height: clamp(320px, 56vh, 560px); overflow: hidden; isolation: isolate; margin-top: clamp(64px, 8vw, 110px); border-radius: 20px; }
+    .ev-band img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; z-index: -2; will-change: transform; }
+    .ev-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(4, 22, 52, .85), rgba(4, 22, 52, .1) 60%); }
+    .ev-band figcaption { position: absolute; left: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 36px); right: 20px; font-size: .9rem; color: #DCE3EE; }
+    .ev-band figcaption strong { display: block; font: 800 clamp(1.6rem, 3.4vw, 2.8rem)/1 var(--font); letter-spacing: -.04em; color: var(--white); margin-bottom: 8px; }
+
+    /* Location */
+    .ev-loc { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+    .ev-facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line-paper); }
+    .ev-facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-paper); }
+    .ev-facts dt { font: 600 .74rem/1.6 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--on-paper-muted); }
+    .ev-facts dd { margin: 0; font-weight: 600; color: var(--blue); }
+    .ev-venue { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 12px; margin: 0; }
+    .ev-venue figure { margin: 0; overflow: hidden; border-radius: 14px; }
+    .ev-venue figure:first-child { grid-row: span 2; }
+    .ev-venue img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Video: reuses the mission band from the main page */
+    .ev-video .download-inner { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .ev-video .download-title { font-size: clamp(2.2rem, 4.4vw, 3.9rem); line-height: .95; }
+
+    @media (max-width: 1080px) {
+      .ev-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ev-stat:nth-child(4) { border-left: 0; padding-left: 0; }
+      .ev-stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+      .ev-agenda li { grid-template-columns: 70px minmax(0, 1fr) auto; }
+      .ev-agenda p { grid-column: 2 / -1; }
+    }
+    @media (max-width: 960px) {
+      .ev-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 42vw, 300px); }
+      .ev-pass, .ev-loc, .ev-video .download-inner { grid-template-columns: minmax(0, 1fr); }
+      .ev-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .ev-hero { padding-top: 120px; }
+      .ev-hero::before { background: linear-gradient(180deg, rgba(4, 22, 52, .7) 0%, rgba(4, 22, 52, .55) 40%, rgba(4, 22, 52, .9) 75%, var(--ink) 100%); }
+      .ev-when { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .ev-hero .hero-actions .btn { width: 100%; }
+      .ev-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ev-stat, .ev-stat:nth-child(4) { border-left: 0; padding-left: 0; }
+      .ev-stat:nth-child(even) { border-left: 1px solid var(--line); padding-left: 18px; }
+      .ev-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .ev-stat:last-child { grid-column: 1 / -1; }
+      .ev-steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .ev-agenda li { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 16px; }
+      .ev-agenda .k { font-size: 1.5rem; }
+      .ev-agenda p, .ev-agenda .t { grid-column: 2; justify-self: start; }
+      .ev-facts div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .ev-venue { grid-template-columns: minmax(0, 1fr); }
+      .ev-venue figure:first-child { grid-row: auto; }
+      .ev-venue figure { aspect-ratio: 3 / 2; }
+    }
+    @media (max-width: 560px) {
+      .ev-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 250px; }
+      .ev-card--xl, .ev-card--wide { grid-column: auto; }
+      .ev-card--xl { grid-row: span 1; min-height: 360px; }
+    }
+    @media (max-width: 420px) { .ev-topic h3 { font-size: 1.3rem; } .ev-topic { padding: 18px 16px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .js .ev-card { clip-path: none !important; opacity: 0; transition: opacity .6s ease !important; }
+      .ev-card.in { opacity: 1; }
+      .js .ev-hero-photo img { animation: none !important; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Italian Tech Landscape">
+      <img src="/assets/logos/itl-wordmark.svg" alt="" width="126" height="46">
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <a href="#esperienza">Cosa troverai</a>
+      <a href="#pass">Pass</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#programma">Programma</a>
+      <a href="#topic">Topic</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#pass" data-to-ticket="pass"><span>Acquista il tuo Pass</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO: data, luogo, CTA ============ -->
+<section class="hero ev-hero" id="top" aria-labelledby="hero-title">
+  <figure class="ev-hero-photo" aria-hidden="true"><img src="/assets/img/evento/hero.webp" alt="" width="1280" height="854" fetchpriority="high"></figure>
+  <canvas class="hero-bg" id="network" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="ev-hero-copy">
+      <p class="ev-kicker after after-1"><span class="ev-pill ev-pill--on">24 febbraio 2027</span><span class="ev-pill">Monterosa 91, Milano</span><span class="ev-pill">Italian Tech Landscape · 4ª edizione</span></p>
+      <h1 class="display lines" id="hero-title">
+        <span class="line"><span>Sii in sala</span></span>
+        <span class="line"><span>quando sveliamo</span></span>
+        <span class="line"><span class="accent">la mappa 2027.</span></span>
+      </h1>
+      <p class="lede after after-1">Una giornata a Milano con chi crea, sceglie e finanzia il Tech Made in Italy: l'anteprima del Report 2027, speech, talk, tavole rotonde e networking.</p>
+      <div class="hero-actions after after-2">
+        <a class="btn btn-accent" href="#pass" data-to-ticket="pass"><span>Acquista il tuo Pass</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="cta-micro"><span data-early><strong>€99 fino al 26 dicembre</strong>, poi €109</span><span data-late hidden><strong>€109</strong> a persona</span></p>
+      </div>
+    </div>
+    <dl class="ev-when after after-3">
+      <div><dt>Data</dt><dd>24.02.2027<small>Mercoledì 24 febbraio</small></dd></div>
+      <div><dt>Luogo</dt><dd>Monterosa 91<small>Via Monte Rosa 91, Milano</small></dd></div>
+      <div><dt>Posti</dt><dd class="num">400<small>in auditorium</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 2. NUMERI: Report 2027 highlights ============ -->
+<section class="section deep" id="numeri" aria-labelledby="numeri-title" style="padding-top:clamp(64px,8vw,110px)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow rv">Report 2027 · Highlights</p>
+      <h2 class="h2 tr" id="numeri-title"><span>La mappa più grande di sempre.</span></h2>
+    </div>
+    <ul class="ev-stats">
+      <li class="ev-stat rv"><p class="ev-stat-n num" data-count="8000">8.000</p><p class="ev-stat-l"><strong>aziende</strong>mappate</p></li>
+      <li class="ev-stat rv" style="--d:.08"><p class="ev-stat-n num" data-count="10">10</p><p class="ev-stat-l"><strong>Unicorni</strong>italiani</p></li>
+      <li class="ev-stat rv" style="--d:.16"><p class="ev-stat-n num accent" data-count="14">14</p><p class="ev-stat-l"><strong>SoonUnicorn</strong>pronti al salto</p></li>
+      <li class="ev-stat rv" style="--d:.24"><p class="ev-stat-n num" data-count="30" data-prefix="+">+30</p><p class="ev-stat-l"><strong>categorie</strong>tecnologiche</p></li>
+      <li class="ev-stat rv" style="--d:.32"><p class="ev-stat-n num" data-count="20">20</p><p class="ev-stat-l"><strong>regioni</strong>presenti</p></li>
+    </ul>
+    <div class="ev-stats-foot rv">
+      <p class="source">Dati in anteprima dal Report Italian Tech Landscape 2027 (4ª edizione).</p>
+      <a class="btn btn-ghost" href="#pass" data-to-ticket="pass"><span>Scoprili per primo in sala</span> <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. COSA TROVERAI A MILANO ============ -->
+<section class="section paper" id="esperienza" aria-labelledby="esperienza-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow rv">La giornata</p>
+      <h2 class="h2 tr" id="esperienza-title"><span>Cosa troverai a Milano.</span></h2>
+      <p class="lede rv" style="--d:.15">Dal palco ai tavoli del networking: un'intera giornata dedicata al Tech Made in Italy, inclusa nel Pass.</p>
+    </div>
+    <ul class="ev-bento">
+      <li class="ev-card ev-card--xl">
+        <img src="/assets/img/evento/report-preview.webp" alt="La mappa dell'Italian Tech Landscape proiettata sul maxischermo dell'auditorium" loading="lazy" width="1280" height="854">
+        <span class="n">01</span>
+        <span class="ev-value">Valore €200</span>
+        <h3>Anteprima del Report 2027</h3>
+        <p>La nuova mappa del Tech Made in Italy, presentata in sala prima di tutti.</p>
+      </li>
+      <li class="ev-card" style="--d:.08">
+        <img src="/assets/img/evento/speech.webp" alt="Uno speaker sul palco dell'ITL 2026" loading="lazy" width="1280" height="854">
+        <span class="n">02</span>
+        <h3>Speech</h3>
+        <p>Founder, CEO e investitori dal palco.</p>
+      </li>
+      <li class="ev-card" style="--d:.16">
+        <img src="/assets/img/evento/talk.webp" alt="Due relatori sul palco accanto alle lettere ITL 26" loading="lazy" width="1280" height="854">
+        <span class="n">03</span>
+        <h3>Talk</h3>
+        <p>Confronti a più voci sul tech italiano.</p>
+      </li>
+      <li class="ev-card" style="--d:.12">
+        <img src="/assets/img/evento/interviste.webp" alt="Un ospite durante un'intervista all'ITL 2026" loading="lazy" width="1280" height="854">
+        <span class="n">04</span>
+        <h3>Interviste</h3>
+        <p>Postazioni dedicate per tutta la giornata.</p>
+      </li>
+      <li class="ev-card" style="--d:.2">
+        <img src="/assets/img/evento/lunch.webp" alt="L'area ristoro di Monterosa 91 durante la pausa" loading="lazy" width="1280" height="854">
+        <span class="n">05</span>
+        <h3>Lunch Networking</h3>
+        <p>Pranzo executive con relatori, aziende e investitori.</p>
+      </li>
+      <li class="ev-card ev-card--accent" style="--d:.16">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        <span class="n">06</span>
+        <h3>Podcast Live</h3>
+        <p>Registrazioni dal vivo del podcast La Tech #MadeinItaly.</p>
+      </li>
+      <li class="ev-card" style="--d:.24">
+        <img src="/assets/img/evento/tavole-rotonde.webp" alt="Una tavola rotonda sul palco dell'ITL 2025" loading="lazy" width="1024" height="683">
+        <span class="n">07</span>
+        <h3>Tavole Rotonde</h3>
+        <p>I settori del report, discussi da chi li vive.</p>
+      </li>
+      <li class="ev-card ev-card--wide" style="--d:.32">
+        <img src="/assets/img/evento/aperitivo.webp" alt="Due ospiti in conversazione durante il networking" loading="lazy" width="1280" height="854">
+        <span class="n">08</span>
+        <h3>Aperitivo Finale Networking</h3>
+        <p>La giornata si chiude con un aperitivo per continuare le conversazioni.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4. COMPRA PASS ============ -->
+<section class="section deep" id="pass" aria-labelledby="pass-title">
+  <div class="wrap ev-pass">
+    <div style="display:grid;gap:28px">
+      <p class="eyebrow rv">Pass</p>
+      <h2 class="h2 tr" id="pass-title"><span>Il tuo posto in sala.</span></h2>
+      <p class="prose rv">Un solo Pass per tutta la giornata: anteprima del Report 2027, palco, pranzo e aperitivo di networking. I posti in auditorium sono 400.</p>
+      <ol class="ev-steps rv" aria-label="Prezzo del Pass">
+        <li class="now" data-early><span class="tag">Ora</span><span class="when">Fino al 26.12</span><span class="amt num">€99</span></li>
+        <li data-early><span class="when">Dal 27.12</span><span class="amt num">€109</span></li>
+        <li class="past" data-late hidden><span class="when">Fino al 26.12</span><span class="amt num">€99</span></li>
+        <li class="now" data-late hidden><span class="tag">Ora</span><span class="when">Dal 27.12</span><span class="amt num">€109</span></li>
+      </ol>
+      <p class="ev-left rv" data-early><strong class="num" data-price-days>9</strong><span>giorni per acquistarlo a €99</span></p>
+      <p class="countdown rv" id="countdown" hidden><strong class="num" id="cd-days">0</strong><span>giorni alla presentazione della 4ª edizione</span></p>
+    </div>
+
+    <aside class="ticket rv" id="ticket" aria-labelledby="ticket-title">
+      <h3 id="ticket-title" class="h3">Pass ITL 2027</h3>
+      <p class="price num"><span data-price>€99</span><small>a persona</small></p>
+      <p class="ev-next" data-early>Dal 27 dicembre il prezzo sale a <strong>€109</strong>.</p>
+      <ul class="included">
+        <li>Partecipazione alla presentazione</li>
+        <li>Anteprima del Report 2027 (valore €200)</li>
+        <li>Speech, talk, tavole rotonde e podcast live</li>
+        <li>Coffee station continua</li>
+        <li>Lunch networking</li>
+        <li>Aperitivo finale di networking</li>
+      </ul>
+      <a class="btn btn-accent btn-block" href="https://checkout.isweek.it/b/5kQaEWgvt7GN5LDa3IcV21F" target="_blank" rel="noopener"><span>Acquista il tuo Pass</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fine">Il pagamento avviene sul sistema di checkout esterno.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 5. SPEAKERS ============ -->
+<section class="section paper" id="speakers" aria-labelledby="speakers-title">
+  <div class="wrap">
+    <div class="speakers-head">
+      <div class="section-head">
+        <p class="eyebrow rv">Relatori ITL (presenti e passati)</p>
+        <h2 class="h2 tr" id="speakers-title"><span>Gli speakers.</span></h2>
+      </div>
+      <a class="btn btn-accent rv" href="#pass" data-to-ticket="pass"><span>Acquista il tuo Pass</span> <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ul class="speakers" id="speaker-list">
+    <li class="speaker speaker--host">
+      <div class="speaker-photo"><img src="/assets/img/speakers/alice-farella-monti.webp" alt="Alice Farella Monti" loading="lazy" width="480" height="600"><span class="host-tag">Presentatrice</span></div>
+      <div class="speaker-meta"><p class="speaker-name">Alice Farella Monti</p><p class="speaker-role">Speaker e Presentatrice</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/angelo-coletta.webp" alt="Angelo Coletta" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Angelo Coletta</p><p class="speaker-role">CEO, Zakeke</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/valentina-palazzo.webp" alt="Valentina Palazzo" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Valentina Palazzo</p><p class="speaker-role">CEO, Stakeshare</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/francesco-cerruti.webp" alt="Francesco Cerruti" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Francesco Cerruti</p><p class="speaker-role">Direttore, Italian Tech Alliance</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/chiara-russo.webp" alt="Chiara Russo" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Chiara Russo</p><p class="speaker-role">Codemotion</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/luca-carlucci.webp" alt="Luca Carlucci" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Luca Carlucci</p><p class="speaker-role">CEO, BizAway</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/irene-pugliatti.webp" alt="Irene Pugliatti" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Irene Pugliatti</p><p class="speaker-role">CEO, Eligo</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/filipe-teixeira.webp" alt="Filipe Teixeira" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Filipe Teixeira</p><p class="speaker-role">CEO, altermAInd</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/lisa-di-sevo.webp" alt="Lisa Di Sevo" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Lisa Di Sevo</p><p class="speaker-role">Partner, Prana Ventures</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/pasquale-viscanti.webp" alt="Pasquale Viscanti" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Pasquale Viscanti</p><p class="speaker-role">Co-founder, AI WEEK</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/gaia-costantino.webp" alt="Gaia Costantino" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Gaia Costantino</p><p class="speaker-role">CEO, Women Lead</p></div>
+    </li>
+    <li class="speaker">
+      <div class="speaker-photo"><img src="/assets/img/speakers/nazzareno-gorni.webp" alt="Nazzareno Gorni" loading="lazy" width="480" height="600"></div>
+      <div class="speaker-meta"><p class="speaker-name">Nazzareno Gorni</p><p class="speaker-role">CEO, Growen</p></div>
+    </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. PROGRAMMA ============ -->
+<!-- TODO(client): order of the day and times to confirm; replace the "Orario in arrivo" tags when the programme is final -->
+<section class="section" id="programma" aria-labelledby="programma-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow rv">24 febbraio 2027</p>
+      <h2 class="h2 tr" id="programma-title"><span>Il programma.</span></h2>
+      <p class="lede rv" style="--d:.15">Il formato della giornata. Orari e relatori sono in definizione: il programma completo sarà pubblicato qui.</p>
+    </div>
+    <ol class="ev-agenda">
+      <li class="rv"><span class="k" aria-hidden="true">01</span><h3>Accredito e welcome coffee</h3><p>Ritiro del badge e coffee station aperta tutto il giorno.</p><span class="t">Orario in arrivo</span></li>
+      <li class="rv"><span class="k" aria-hidden="true">02</span><h3>Anteprima del Report 2027</h3><p>La presentazione della nuova mappa del Tech Made in Italy.</p><span class="t">Orario in arrivo</span></li>
+      <li class="rv"><span class="k" aria-hidden="true">03</span><h3>Speech e talk</h3><p>Founder, CEO e investitori sul palco dell'auditorium.</p><span class="t">Orario in arrivo</span></li>
+      <li class="rv"><span class="k" aria-hidden="true">04</span><h3>Lunch networking</h3><p>Pranzo executive con relatori e partecipanti.</p><span class="t">Orario in arrivo</span></li>
+      <li class="rv"><span class="k" aria-hidden="true">05</span><h3>Tavole rotonde, interviste e podcast live</h3><p>Il pomeriggio tra palco, postazioni interviste e registrazioni live.</p><span class="t">Orario in arrivo</span></li>
+      <li class="rv"><span class="k" aria-hidden="true">06</span><h3>Aperitivo finale networking</h3><p>Si chiude insieme, con un aperitivo serale.</p><span class="t">Orario in arrivo</span></li>
+    </ol>
+    <div class="ev-agenda-foot rv">
+      <div class="soon">
+        <span class="btn btn-ghost soon-btn" aria-disabled="true"><span>Programma completo 2027</span></span>
+        <span class="soon-tag">In arrivo</span>
+      </div>
+      <a class="btn btn-accent" href="#pass" data-to-ticket="pass"><span>Acquista il tuo Pass</span> <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TOPICS ============ -->
+<section class="section deep" id="topic" aria-labelledby="topic-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow rv">I topic</p>
+      <h2 class="h2 tr" id="topic-title"><span>Di cosa parleremo.</span></h2>
+    </div>
+    <ul class="ev-topics">
+      <li class="ev-topic rv"><span class="n">01</span><span class="arrow-d" aria-hidden="true"></span><h3>AI</h3></li>
+      <li class="ev-topic rv" style="--d:.06"><span class="n">02</span><span class="arrow-d" aria-hidden="true"></span><h3>Robotica</h3></li>
+      <li class="ev-topic rv" style="--d:.12"><span class="n">03</span><span class="arrow-d" aria-hidden="true"></span><h3>MedTech</h3></li>
+      <li class="ev-topic rv" style="--d:.18"><span class="n">04</span><span class="arrow-d" aria-hidden="true"></span><h3>HR</h3></li>
+      <li class="ev-topic rv" style="--d:.24"><span class="n">05</span><span class="arrow-d" aria-hidden="true"></span><h3>Martech &amp; Ecommerce</h3></li>
+      <li class="ev-topic rv" style="--d:.3"><span class="n">06</span><span class="arrow-d" aria-hidden="true"></span><h3>Investimenti</h3></li>
+      <li class="ev-topic rv" style="--d:.36"><span class="n">07</span><span class="arrow-d" aria-hidden="true"></span><h3>DeepTech</h3></li>
+      <li class="ev-topic rv" style="--d:.42"><span class="n">08</span><span class="arrow-d" aria-hidden="true"></span><h3>Startup</h3></li>
+    </ul>
+    <figure class="ev-band rv">
+      <img src="/assets/img/evento/itl25-community.webp" alt="Relatori e partner sul palco dell'ITL 2025" loading="lazy" width="1024" height="683" data-parallax=".12">
+      <figcaption><strong>Tre edizioni, un ecosistema.</strong>Relatori e partner sul palco dell'ITL 2025, Milano.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 8. LOCATION ============ -->
+<section class="section paper" id="location" aria-labelledby="location-title">
+  <div class="wrap ev-loc">
+    <div style="display:grid;gap:26px">
+      <p class="eyebrow rv">La location</p>
+      <h2 class="h2 tr" id="location-title"><span>Monterosa&nbsp;91, Milano.</span></h2>
+      <p class="prose rv">L'auditorium che ha ospitato l'edizione 2026 torna ad accogliere la presentazione dell'Italian Tech Landscape.</p>
+      <dl class="ev-facts rv">
+        <div><dt>Indirizzo</dt><dd>Via Monte Rosa 91, 20149 Milano</dd></div>
+        <div><dt>Data</dt><dd>Mercoledì 24 febbraio 2027</dd></div>
+        <div><dt>Sala</dt><dd>Auditorium, 400 posti</dd></div>
+      </dl>
+      <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Monterosa+91+Via+Monte+Rosa+91+20149+Milano" target="_blank" rel="noopener"><span>Indicazioni su Google Maps</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="ev-venue">
+      <figure class="wipe"><img src="/assets/img/evento/monterosa91.webp" alt="L'ingresso di Monterosa 91 a Milano" loading="lazy" width="1280" height="854"></figure>
+      <figure class="wipe" style="transition-delay:.12s"><img src="/assets/img/evento/atrium.webp" alt="L'atrio di Monterosa 91 con il banner ITL" loading="lazy" width="1280" height="854"></figure>
+      <figure class="wipe" style="transition-delay:.24s"><img src="/assets/img/evento/audience.webp" alt="Il pubblico in auditorium durante l'ITL 2026" loading="lazy" width="1280" height="854"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. VIDEO ============ -->
+<section class="section download mission ev-video" id="video" aria-labelledby="video-title">
+  <div class="wrap download-inner">
+    <div style="display:grid;gap:30px">
+      <p class="eyebrow rv">Il video</p>
+      <h2 class="download-title tr" id="video-title"><span>La mission, raccontata dal founder.</span></h2>
+      <div class="rv">
+        <a class="btn btn-accent" href="#pass" data-to-ticket="pass"><span>Acquista il tuo Pass</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="cta-micro">Milano, 24 febbraio 2027 · Monterosa 91</p>
+      </div>
+    </div>
+    <figure class="yt rv" data-yt="XkXXncGPLF4">
+      <button type="button" class="yt-play" aria-label="Guarda il video: la mission di ITL raccontata dal founder">
+        <img src="/assets/img/mission-cover.webp" alt="" loading="lazy" width="1600" height="900">
+        <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      </button>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- Mobile CTA bar -->
+<div class="mbar" id="mbar">
+  <a class="btn btn-accent" href="#ticket" data-to-ticket="pass"><span>Acquista il tuo Pass · <span data-price>€99</span></span></a>
+</div>
+
+<footer class="site-footer" id="privacy">
+  <div class="wrap">
+    <p class="footer-word" aria-hidden="true">#TechMadeinItaly</p>
+    <div class="footer-logos">
+      <a href="https://www.latechmadeinitaly.com/" target="_blank" rel="noopener"><img src="/assets/logos/latechmadeinitaly.png" alt="La Tech Made in Italy" loading="lazy" width="938" height="188" style="height:36px"></a>
+      <a href="https://www.mimit.gov.it/" target="_blank" rel="noopener"><img src="/assets/logos/ministero-imprese.png" alt="Ministero delle Imprese e del Made in Italy" loading="lazy" width="795" height="309" style="height:60px"></a>
+    </div>
+    <div class="footer-inner">
+      <span>© 2026 La Tech Made in Italy. Italian Tech Landscape® e il suo logo sono marchi registrati.</span>
+      <nav aria-label="Footer">
+        <a href="/it/">Il report</a>
+        <a href="#pass">Pass</a>
+        <a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Informativa privacy</a>
+        <button type="button" data-cookie-settings>Impostazioni cookie</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie consent: the Meta pixel and Google Tag Manager (GA4) load only after Accept (site.js) -->
+<section class="cookie" id="cookie" aria-labelledby="cookie-title" hidden>
+  <p><strong id="cookie-title">Cookie</strong></p>
+  <p>Con il tuo consenso usiamo Google Analytics per capire come viene usato il sito e il pixel di Meta per misurare le nostre campagne su Facebook e Instagram. Se li rifiuti, il sito funziona esattamente allo stesso modo.</p>
+  <p><a href="https://www.latechmadeinitaly.com/privacy/" target="_blank" rel="noopener">Leggi l'informativa privacy ↗</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost" data-consent="denied"><span>Rifiuta</span></button>
+    <button type="button" class="btn btn-ghost" data-consent="granted"><span>Accetta</span></button>
+  </div>
+</section>
+
+<script src="/site.js"></script>
+</body>
+</html>

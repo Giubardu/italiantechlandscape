@@ -5,6 +5,10 @@
   /* ================= Config ================= */
   const ENDPOINT = "/api/leads.php";   // OVH mail handler, see api/leads.php
   const EVENT_DAY = new Date("2027-02-24T00:00:00+01:00");
+  // Pass price: €99 until the end of 26 December 2026 (Rome), then €109. Read from the visitor's clock.
+  const PRICE_UP = new Date("2026-12-27T00:00:00+01:00");
+  const EARLY = Date.now() < PRICE_UP;
+  const PRICE = EARLY ? 99 : 109;
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -27,7 +31,8 @@
   function applyLang(next) {
     lang = next;
     document.documentElement.lang = next;
-    document.title = TITLE[next];
+    // pages with their own title (data-page, e.g. /evento/) keep it
+    if (!document.documentElement.dataset.page) document.title = TITLE[next];
     $$("[data-en]").forEach((el) => {
       const text = el.dataset[next] ?? el.dataset.en;
       if (el.tagName === "META") el.content = text; else el.textContent = text;
@@ -136,13 +141,20 @@
   /* ================= Countdown (days only: the start time is not announced) ================= */
   const cd = $("#countdown");
   const days = Math.ceil((EVENT_DAY - Date.now()) / 864e5);
-  if (days > 0) {
+  if (cd && days > 0) {
     cd.hidden = false;
     const n = $("#cd-days");
     n.dataset.count = days;
     n.textContent = reduced.matches ? days : "0";
     counterIO.observe(n);
   }
+
+  /* ================= Pass price (/evento/): [data-price] shows the current price,
+     [data-early] shows only before the price rise, [data-late] only after it ================= */
+  $$("[data-price]").forEach((el) => (el.textContent = "€" + PRICE));
+  $$("[data-early]").forEach((el) => (el.hidden = !EARLY));
+  $$("[data-late]").forEach((el) => (el.hidden = EARLY));
+  $$("[data-price-days]").forEach((el) => (el.textContent = Math.max(1, Math.floor((PRICE_UP - Date.now()) / 864e5))));
 
   /* ================= Scroll: header, progress, parallax, word fill, nav ================= */
   const header = $("#header");
@@ -333,11 +345,13 @@
     show(i);
   });
   $$("[data-lb-step]").forEach((b) => b.addEventListener("click", () => show(idx + +b.dataset.lbStep, true)));
-  lb.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") show(idx + 1, true);
-    if (e.key === "ArrowLeft") show(idx - 1, true);
-  });
-  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) lb.close(); });
+  if (lb) {
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(idx + 1, true);
+      if (e.key === "ArrowLeft") show(idx - 1, true);
+    });
+    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) lb.close(); });
+  }
 
   /* ================= YouTube facade: the player (and its cookies) loads only when the visitor presses play ================= */
   $$("[data-yt]").forEach((fig) => $(".yt-play", fig).addEventListener("click", function () {
@@ -384,7 +398,8 @@
      so the jump goes to the €99 card itself. Only the card's "Get your pass" button opens the Stripe checkout. */
   const stacked = matchMedia("(max-width: 960px)");
   $$("a[data-to-ticket]").forEach((a) => a.addEventListener("click", (e) => {
-    const id = stacked.matches ? "ticket" : "event";
+    // data-to-ticket="pass" on /evento/; the main pages leave it empty and use #event
+    const id = stacked.matches ? "ticket" : (a.dataset.toTicket || "event");
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
@@ -440,12 +455,12 @@
   }
   const track = (event, params) => { if (window.fbq) window.fbq("track", event, params); };
   // Every checkout link opens the Stripe checkout in a new tab; the purchase itself is tracked on /it/grazie/ (grazie.js).
-  $$('a[href*="checkout.isweek.it"]').forEach((a) => a.addEventListener("click", () => track("InitiateCheckout", { value: 99, currency: "EUR" })));
+  $$('a[href*="checkout.isweek.it"]').forEach((a) => a.addEventListener("click", () => track("InitiateCheckout", { value: PRICE, currency: "EUR" })));
 
   /* ViewContent: the €99 Pass card is on screen (half of it, once per page view).
      PageScroll (custom event): scroll depth 25 / 50 / 75 / 100 %, each once per page view.
      Both wait for consent: what happened before Accept is sent as soon as the pixel loads (flushTracking). */
-  const PASS = { content_name: "ITL Pass · 24 Feb", content_type: "product", content_ids: ["itl-pass"], value: 99, currency: "EUR" };
+  const PASS = { content_name: "ITL Pass · 24 Feb", content_type: "product", content_ids: ["itl-pass"], value: PRICE, currency: "EUR" };
   let passSeen = false, passSent = false, maxDepth = 0;
   const depthSent = new Set();
   function flushTracking() {
@@ -551,6 +566,7 @@
 
   /* ================= Hero network: companies linked by shared categories ================= */
   (function network(canvas) {
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     let nodes = [], w = 0, h = 0, raf = 0, visible = true;
     const seed = () => {
